@@ -1,8 +1,6 @@
 # MacTorrent
 
-**MacTorrent** is a modern, native macOS BitTorrent client built entirely with **SwiftUI**. It combines the raw power and stability of the **Transmission** backend (`transmission-daemon`) with a beautiful, "juicy" native interface designed for macOS 15+.
-
-> **Note**: This project is currently in active development.
+**MacTorrent** is a modern, native macOS BitTorrent client built entirely with **SwiftUI**. <br>It combines the raw power and stability of the **Transmission** backend (`transmission-daemon`).
 
  <img width="507" height="507" alt="image" src="https://github.com/user-attachments/assets/816aeb9e-dae3-4ef8-a26f-6ff7e447e5ec" />
 
@@ -12,7 +10,6 @@
 - **Native macOS Experience**: Built with SwiftUI for a smooth, responsive, and native look and feel.
 - **Modern User Interface**: 
   - Real-time animated progress bars and speed graphs.
-  - "Juicy" interactions with hover effects and smooth transitions.
   - Dark Mode and Light Mode support.
 - **Powerful Backend**: Leveraging the industry-standard `transmission-daemon` for reliable and efficient torrenting.
 - **Drag & Drop**: Simply drag `.torrent` files onto the window or app icon to start downloading.
@@ -22,7 +19,7 @@
 
 ## 🚀 Installation
 
-1. Download the latest release (if available).
+1. Download the latest release.
 2. Drag **MacTorrent.app** to your **Applications** folder.
 3. Launch the app.
 
