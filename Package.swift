@@ -4,11 +4,19 @@ import PackageDescription
 let package = Package(
     name: "MacTorrent",
     platforms: [
-        .macOS(.v15)
+        .macOS(.v13)
+    ],
+    products: [
+        .executable(name: "MacTorrent", targets: ["MacTorrent"])
     ],
     targets: [
         .executableTarget(
-            name: "MacTorrent"
+            name: "MacTorrent",
+            path: "Sources/MacTorrent"
         ),
+        .testTarget(
+            name: "MacTorrentTests",
+            dependencies: ["MacTorrent"]
+        )
     ]
 )

@@ -1,69 +1,66 @@
 # MacTorrent
 
-**MacTorrent** is a modern, native macOS BitTorrent client built entirely with **SwiftUI**. <br>It combines the raw power and stability of the **Transmission** backend (`transmission-daemon`).
+MacTorrent is a native macOS BitTorrent client scaffold inspired by the feature set of XITRIX/iTorrent, redesigned for macOS with SwiftUI and privacy-first defaults.
 
- <img width="507" height="507" alt="image" src="https://github.com/user-attachments/assets/816aeb9e-dae3-4ef8-a26f-6ff7e447e5ec" />
+This repository currently contains a working macOS SwiftUI app shell with a mock torrent engine. The UI is deliberately isolated from the engine through `TorrentEngine`, so the mock can be replaced by a libtorrent-rasterbar Objective-C++ bridge in the next phase.
 
+## Current status
 
-## ✨ Features
+Implemented:
 
-- **Native macOS Experience**: Built with SwiftUI for a smooth, responsive, and native look and feel.
-- **Modern User Interface**: 
-  - Real-time animated progress bars and speed graphs.
-  - Dark Mode and Light Mode support.
-- **Powerful Backend**: Leveraging the industry-standard `transmission-daemon` for reliable and efficient torrenting.
-- **Drag & Drop**: Simply drag `.torrent` files onto the window or app icon to start downloading.
-- **Real-time Stats**: persistent status bar showing total download/upload speeds and active torrent count.
-- **Essential Controls**: Pause, Resume, and Remove (with option to keep or delete data).
-- **Magnet Link Support**: Handle magnet URIs directly.
+- SwiftUI macOS app targeting macOS 13+
+- Sidebar: Torrents / RSS / Settings
+- Torrent list with progress, speed, ETA, status, ratio-related detail data
+- Detail inspector tabs: Overview, Files, Peers, Trackers, Pieces, Logs
+- Add `.torrent` files from Finder/open panel/drag and drop
+- Add magnet links and HTTP/HTTPS `.torrent` URLs through the add sheet
+- Mock engine with live progress updates, pause/resume/remove, file priorities, sequential mode
+- Menu bar status item with open/pause/resume/quit controls
+- First-run legal-use notice
+- Settings sections requested by the spec
+- Safe defaults: RSS auto-download disabled, local server disabled, localhost bind, no analytics, no crash reports
+- XCTest coverage for magnet validation and security/privacy defaults
 
-## 🚀 Installation
+Not implemented yet:
 
-1. Download the latest release.
-2. Drag **MacTorrent.app** to your **Applications** folder.
-3. Launch the app.
+- Real libtorrent-rasterbar bridge
+- SQLite persistence of torrents/RSS rules
+- Real RSS fetch/parser and rule execution
+- Real local HTTP/WebDAV server
+- Real completion/error/disk-space notifications
+- DMG packaging
 
-## 🛠 Building from Source
+## Legal-use notice
 
-To build MacTorrent yourself, you need **Xcode 16+** (on macOS 15+).
+MacTorrent is a BitTorrent client for downloading and sharing legal content only. You are responsible for ensuring that the files you download and share are legal in your country.
 
-### Prerequisites
+The app must not include pirate indexes, copyrighted content, tracker-bypass features, DRM bypass, credential stealing, malware behavior, hidden mining, or features meant to hide illegal downloading.
 
-You need `transmission-daemon` installed locally to bundle it with the app (or ensure the script can find it).
+## Build quick start
+
 ```bash
-brew install transmission
+swift test
+swift build
+./build_app.sh
+open MacTorrent.app
 ```
 
-### Build Steps
+See [BUILD.md](BUILD.md) for dependencies and the libtorrent integration plan.
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/tiadiff/MacTorrent.git
-   cd MacTorrent
-   ```
+## Project structure
 
-2. Run the build script:
-   ```bash
-   ./build_app.sh
-   ```
-   This script will:
-   - Compile the Swift project in Release mode.
-   - Create the `.app` bundle structure.
-   - Bundle the `transmission-daemon` binary.
-   - Generate the App Icon.
-   - Sign the application (ad-hoc).
+```text
+Sources/MacTorrent/
+├── App/MacTorrentApp.swift
+├── Core/
+│   ├── TorrentEngine/
+│   │   ├── TorrentEngine.swift
+│   │   ├── MockTorrentEngine.swift
+│   │   └── TorrentModels.swift
+│   └── Persistence/SettingsStore.swift
+Tests/MacTorrentTests/
+```
 
-3. The compiled app will be available in the root directory as `MacTorrent.app`.
+## Privacy
 
-## 💻 Requirements
-
-- **macOS 15.0** or later.
-- Apple Silicon (M1/M2/M3) or Intel Mac.
-
-## 🤝 Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-## 📄 License
-
-This project is open source.
+See [PRIVACY.md](PRIVACY.md). MacTorrent has no analytics or telemetry by default.
