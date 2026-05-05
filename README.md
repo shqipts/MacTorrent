@@ -2,7 +2,7 @@
 
 MacTorrent is a native macOS BitTorrent client scaffold inspired by the feature set of XITRIX/iTorrent, redesigned for macOS with SwiftUI and privacy-first defaults.
 
-This repository currently contains a working macOS SwiftUI app shell with a mock torrent engine. The UI is deliberately isolated from the engine through `TorrentEngine`, so the mock can be replaced by a libtorrent-rasterbar Objective-C++ bridge in the next phase.
+This repository contains a working macOS SwiftUI torrent client backed by a local Transmission daemon through its RPC API. The UI is deliberately isolated from the engine through `TorrentEngine`, so the backend can later be replaced by a direct libtorrent-rasterbar Objective-C++ bridge without rewriting the UI.
 
 ## Current status
 
@@ -14,7 +14,8 @@ Implemented:
 - Detail inspector tabs: Overview, Files, Peers, Trackers, Pieces, Logs
 - Add `.torrent` files from Finder/open panel/drag and drop
 - Add magnet links and HTTP/HTTPS `.torrent` URLs through the add sheet
-- Mock engine with live progress updates, pause/resume/remove, file priorities, sequential mode
+- Real local torrent backend using `transmission-daemon` + RPC
+- Live progress updates, pause/resume/remove, file priorities, sequential mode request
 - Menu bar status item with open/pause/resume/quit controls
 - First-run legal-use notice
 - Settings sections requested by the spec
@@ -23,7 +24,7 @@ Implemented:
 
 Not implemented yet:
 
-- Real libtorrent-rasterbar bridge
+- Direct libtorrent-rasterbar bridge
 - SQLite persistence of torrents/RSS rules
 - Real RSS fetch/parser and rule execution
 - Real local HTTP/WebDAV server
@@ -45,7 +46,7 @@ swift build
 open MacTorrent.app
 ```
 
-See [BUILD.md](BUILD.md) for dependencies and the libtorrent integration plan.
+See [BUILD.md](BUILD.md) for dependencies and the future direct libtorrent integration plan.
 
 ## Project structure
 

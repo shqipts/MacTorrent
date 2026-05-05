@@ -9,6 +9,9 @@ swift build -c release
 rm -rf "$BUNDLE"
 mkdir -p "$BUNDLE/Contents/MacOS" "$BUNDLE/Contents/Resources"
 cp "$EXECUTABLE" "$BUNDLE/Contents/MacOS/$APP_NAME"
+if command -v transmission-daemon >/dev/null 2>&1; then
+    cp "$(command -v transmission-daemon)" "$BUNDLE/Contents/Resources/transmission-daemon"
+fi
 cat > "$BUNDLE/Contents/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">

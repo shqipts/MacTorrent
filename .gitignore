@@ -1,5 +1,7 @@
 .build/
 MacTorrent.app/
+dist/
 *.dmg
+*.zip
 .DS_Store
 .swiftpm/

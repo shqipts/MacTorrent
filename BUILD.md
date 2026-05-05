@@ -5,6 +5,7 @@
 - macOS 13 Ventura or newer
 - Xcode 15+ / Swift 6-compatible toolchain
 - Swift Package Manager
+- `transmission-daemon` for the current real backend
 
 Verified in this environment with:
 
@@ -22,6 +23,12 @@ swift test
 swift build
 ```
 
+Install the torrent backend dependency if needed:
+
+```bash
+brew install transmission-cli
+```
+
 ## Create a local `.app` bundle
 
 ```bash
@@ -29,11 +36,15 @@ swift build
 open MacTorrent.app
 ```
 
-`build_app.sh` performs a release build, creates `MacTorrent.app`, writes a minimal Info.plist with the `magnet:` URL scheme, copies the Swift executable, and ad-hoc signs the bundle if `codesign` is available.
+`build_app.sh` performs a release build, creates `MacTorrent.app`, writes a minimal Info.plist with the `magnet:` URL scheme, copies the Swift executable, copies `transmission-daemon` into the app resources when available, and ad-hoc signs the bundle if `codesign` is available.
 
-## Future libtorrent-rasterbar integration
+## Current backend
 
-The source currently uses `MockTorrentEngine`. The real engine should replace it behind the existing protocol:
+The current app launches a local `transmission-daemon` on `127.0.0.1:19091` with authentication disabled and communicates over Transmission RPC. It is local-only and controlled by the app.
+
+## Future direct libtorrent-rasterbar integration
+
+The source currently ships with `TransmissionEngine`. A future direct libtorrent engine should replace it behind the existing protocol:
 
 ```swift
 @MainActor

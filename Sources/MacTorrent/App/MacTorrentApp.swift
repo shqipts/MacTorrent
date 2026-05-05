@@ -7,7 +7,7 @@ import UserNotifications
 struct MacTorrentApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @StateObject private var settingsStore = SettingsStore()
-    @StateObject private var viewModel = TorrentViewModel(engine: MockTorrentEngine())
+    @StateObject private var viewModel = TorrentViewModel(engine: TransmissionEngine())
 
     var body: some Scene {
         WindowGroup {
